@@ -1,6 +1,6 @@
 # Homebrew Tap
 
-Homebrew packages for [tuible](https://github.com/maaasyn/tuible), a keyboard-driven SQLite and DynamoDB client for terminals and agents.
+Homebrew packages for [tuible 0.0.2-alpha.1](https://crates.io/crates/tuible/0.0.2-alpha.1), a keyboard-driven SQLite and DynamoDB client for terminals and agents.
 
 ## Install
 
@@ -15,4 +15,4 @@ brew tap maaasyn/tap
 brew install tuible
 ```
 
-The current formula supports Apple Silicon and Intel Macs running macOS 11 or newer.
+The current formula builds the published crates.io source release, avoiding architecture-specific binary assets.

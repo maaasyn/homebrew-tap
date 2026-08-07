@@ -1,19 +1,14 @@
 class Tuible < Formula
   desc "Keyboard-driven SQLite and DynamoDB client for terminals and agents"
-  homepage "https://github.com/maaasyn/homebrew-tap"
-  if Hardware::CPU.arm?
-    url "https://github.com/maaasyn/homebrew-tap/releases/download/tuible-v0.0.1/tuible-v0.0.1-aarch64-apple-darwin.tar.gz"
-    sha256 "6b516fea7aae2d2e603193164df938022620bd8624976c3a846f02d4ac20f8cb"
-  else
-    url "https://github.com/maaasyn/homebrew-tap/releases/download/tuible-v0.0.1/tuible-v0.0.1-x86_64-apple-darwin.tar.gz"
-    sha256 "47fdb23d1da5a86c975878731da6649a97e91cad77dc72974fa58be08a91adbf"
-  end
+  homepage "https://crates.io/crates/tuible"
+  url "https://static.crates.io/crates/tuible/tuible-0.0.2-alpha.1.crate"
+  sha256 "b1b260ec2ca019612f8481397ba9be56a2ce10d1529bdd6d4d8a7c8d1d0e133d"
   license any_of: ["MIT", "Apache-2.0"]
 
-  depends_on macos: :big_sur
+  depends_on "rust" => :build
 
   def install
-    bin.install "tuible"
+    system "cargo", "install", *std_cargo_args
   end
 
   test do
