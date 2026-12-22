@@ -1,0 +1,30 @@
+name: bump-pi
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump formula to latest release
+        run: python3 scripts/bump-pi.py
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet Formula/pi.rb; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          VERSION=$(grep -oE 'version "[^"]+"' Formula/pi.rb | head -1 | cut -d'"' -f2)
+          git commit -am "pi $VERSION"
+          git push
