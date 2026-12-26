@@ -4,7 +4,7 @@ class Pi < Formula
   desc "AI agent toolkit"
   homepage "https://pi.dev/"
   license "MIT"
-  version "1.11.0"
+  version "1.12.0"
 
   on_macos do
     on_arm do
